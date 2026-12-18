@@ -1,6 +1,5 @@
 import {GetStaticProps} from "next";
 import Icon from "@mdi/react";
-
 import Header from "../components/common/header";
 import InfoBox from "../components/common/infobox";
 import InfoTile from "../components/common/infotile";
@@ -16,36 +15,63 @@ export interface PreCourse {
 
 const requiredSoftware: StudyCardProps[] = [
   {
-    title: "java",
-    subtitle: "IntelliJ IDEA von Jetbrains",
+    title: "Java",
+    subtitle: "IntelliJ IDEA von JetBrains und Java SE 25",
     listElements: [],
     buttons: [
-        new LinkButton( {text: "Jetbrains IntelliJ IDEA", url: "https://www.jetbrains.com/idea/", buttonNewTab: true}),
-        new LinkButton({ text: "Java SE 17", url: "https://www.oracle.com/de/java/technologies/downloads/", buttonNewTab: true }),
+        new LinkButton({ text: "JetBrains IntelliJ IDEA", url: "https://www.jetbrains.com/idea/", buttonNewTab: true }),
+        new LinkButton({ text: "Java SE 25", url: "https://www.oracle.com/de/java/technologies/downloads/", buttonNewTab: true }),
     ],
   },
   {
-    title: "cs",
-    subtitle: "Visual Studio Community Edition & .NET",
+    title: "Java + Figma",
+    subtitle: "IntelliJ IDEA von JetBrains, Java SE 25 und Figma",
     listElements: [],
     buttons: [
-        new LinkButton( {text: "Jetbrains Rider IDE", url: "https://www.jetbrains.com/rider/", buttonNewTab: true}),
-        new LinkButton({ text: "Visual Studio", url: "https://visualstudio.microsoft.com/", buttonNewTab: true }),
-        new LinkButton({ text: "Microsoft .net SDK", url: "https://dotnet.microsoft.com/", buttonNewTab: true }),
+        new LinkButton({ text: "JetBrains IntelliJ IDEA", url: "https://www.jetbrains.com/idea/", buttonNewTab: true }),
+        new LinkButton({ text: "Java SE 25", url: "https://www.oracle.com/de/java/technologies/downloads/", buttonNewTab: true }),
+        new LinkButton({ text: "Figma", url: "https://www.figma.com/de-de/downloads/", buttonNewTab: true }),
     ],
   },
   {
-    title: "python",
-    subtitle: "python 3.x und Jupyter Lab",
+    title: "Python",
+    subtitle: "Python 3.x und Visual Studio Code",
     listElements: [],
     buttons: [
-        new LinkButton( {text: "Jetbrains Pycharm IDE", url: "https://www.jetbrains.com/pycharm/", buttonNewTab: true}),
         new LinkButton({ text: "Python", url: "https://www.python.org/", buttonNewTab: true }),
-        new LinkButton({ text: "Jupyter Lab", url: "https://jupyter.org/", buttonNewTab: true }),
+        new LinkButton({ text: "Visual Studio Code", url: "https://code.visualstudio.com/", buttonNewTab: true }),
     ],
   },
 ];
 
+const courseMaterial: StudyCardProps[] = [
+  {
+    title: "Java",
+    subtitle: "Unterlagen für INFB",
+    listElements: [],
+    buttons: [
+      new LinkButton({ text: "Unterlagen öffnen", url: "https://cloud.iwi-hka.de", buttonNewTab: true }),
+    ],
+  },
+  {
+    title: "Java + Figma",
+    subtitle: "Unterlagen für MINB",
+    listElements: [],
+    buttons: [
+      new LinkButton({ text: "Unterlagen öffnen", url: "https://cloud.iwi-hka.de", buttonNewTab: true }),
+    ],
+  },
+  {
+    title: "Python",
+    subtitle: "Unterlagen für DSCB, IIB und WIIB",
+    listElements: [],
+    buttons: [
+      new LinkButton({ text: "Unterlagen öffnen", url: "https://cloud.iwi-hka.de", buttonNewTab: true }),
+    ],
+  },
+];
+
+{/*
 const VORKURS_DIR = "/assets/downloads/vorkurs";
 
 // Die Dateinamen enthalten teils "#", Leerzeichen und Umlaute. Im href müssen die
@@ -211,6 +237,7 @@ const courses = [
         ]
     }
 ] satisfies PreCourse[];
+*/}
 
 function Index() {
   const info = useOPhaseInfo();
@@ -253,7 +280,10 @@ function Index() {
                   <InfoTile title="Ort" text="Präsenz" />
                 </div>
                 <div className="col-span-12 lg:col-span-3">
-                  <InfoTile title="Programmiersprachen" text="Java, C#, Python" />
+                  <InfoTile
+                    title="Programmiersprachen"
+                    text="Java (INFB), Python (DSCB, IIB, WIIB), Java + Figma (nur MINB)"
+                  />
                 </div>
                 <div className="col-span-12 lg:col-span-3">
                   <InfoTile title="Kosten" text="Kostenlos" />
@@ -291,9 +321,9 @@ function Index() {
 
           <p className="mb-4">Raumeinteilung wird folgende sein:</p>
           <ul className="list-disc list-inside mb-4">
-            <li><strong>Java:</strong> LI137</li>
-            <li><strong>C#:</strong> LI146</li>
-            <li><strong>Python:</strong> LI145</li>
+            <li><strong>Java:</strong> TBA</li>
+            <li><strong>Java + Figma:</strong> TBA</li>
+            <li><strong>Python:</strong> TBA</li>
           </ul>
 
           <p className="mb-4">
@@ -338,9 +368,9 @@ function Index() {
                     Infos, Übungsbesprechung,<br />Vorlesung
                     </td>
                     <td className="border border-gray-300 px-4 py-4 align-middle">
-                    <div>Java: LI137</div>
-                    <div>C#: LI146</div>
-                    <div>Python: LI145</div>
+                    <div>Java: TBA</div>
+                    <div>Java + Figma: TBA</div>
+                    <div>Python: TBA</div>
                     </td>
                 </tr>
                 <tr>
@@ -382,6 +412,7 @@ function Index() {
         <ResponsiveWrapper>
             <div className="w-full my-4">
                 <h3 className="petrol_pale_text mt-4 mb-4">Unterlagen</h3>
+                {/*
                 <p className="mb-4">Hier werden die Kursunterlagen im Verlaufe des Kurses zur Verfügung gestellt.</p>
                 {courses.map((course, index_out) => (
                     <div key={index_out} className="flex flex-col w-full mb-8">
@@ -401,6 +432,20 @@ function Index() {
                     </div>
 
                 ))}
+                */}
+                <p className="mb-4">Ihr könnt alle Unterlagen für den Programmiervorkurs auf unserer Nextcloud finden.</p>
+                <p>Die genauen Ordner werden noch freigegeben.</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+                    {courseMaterial.map((material, index) => (
+                        <StudyCard
+                            key={index}
+                            title={material.title}
+                            subtitle={material.subtitle}
+                            listElements={material.listElements}
+                            buttons={material.buttons}
+                        />
+                    ))}
+                </div>
             </div>
         </ResponsiveWrapper>
 

@@ -42,7 +42,8 @@ function Index() {
                 <BoxWithIcon icon={mdiConsoleNetworkOutline}>
                   Zum einen bieten wir einen <b>Programmiervorkurs</b> an, in
                   dem ihr euch mit den Programmiersprachen{" "}
-                  <b>Java</b>, <b>C++</b> und <b>Python</b> vertraut machen
+                  <b>Java</b> oder <b>Python</b> sowie für Medieninformatik
+                  zusätzlich <b>Figma</b> vertraut machen
                   könnt. Dieser Kurs findet{" "}
                   <b>zwei Wochen vor Vorlesungsbeginn</b> statt.
                 </BoxWithIcon>
